@@ -22,12 +22,7 @@ import org.json.JSONObject;
  */
 
 public class UpLoadImageUtil {
-//    static String accessKey = "YOUR_QINIU_ACCESS_KEY";
-//    static String secretKey = "YOUR_QINIU_SECRET_KEY";
-//    static String bucket = "test2";
-//    public static String domainName = "http://opmli1ud6.bkt.clouddn.com/";
-
-
+    // NOTE: 严禁在客户端硬编码七牛云 AK/SK，请由服务端签发上传凭证 (uploadToken)
     static String accessKey = "YOUR_QINIU_ACCESS_KEY";
     static String secretKey = "YOUR_QINIU_SECRET_KEY";
     static String bucket = "jiafen";

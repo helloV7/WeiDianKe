@@ -16,19 +16,15 @@
     		//crashHandler.init(getApplicationContext());
         }
 
-        //各个平台的配置，建议放在全局Application或者程序入口
+        //各个平台的配置，建议放在全局Application或者程序入口，切勿在客户端明文硬编码 AppSecret
         {
-            //v信 YOUR_WEIXIN_APP_ID,YOUR_WEIXIN_APP_SECRET
             PlatformConfig.setWeixin("YOUR_WEIXIN_APP_ID", "YOUR_WEIXIN_APP_SECRET");
-            //PlatformConfig.setWeixin("YOUR_WEIXIN_APP_ID", "YOUR_WEIXIN_APP_SECRET");
             //豆瓣RENREN平台目前只能在服务器端配置
-            //新浪微博
+            //新浪微博 (Umeng 示例模板)
             //PlatformConfig.setSinaWeibo("3921700954", "04b48b094faeb16683c32669824ebdad");
             //易信
-           // PlatformConfig.setYixin("yxc0614e80c9304c11b0391514d09f13bf");
-            //PlatformConfig.setQQZone("YOUR_QQ_APP_ID", "YOUR_QQ_APP_KEY");
-            //PlatformConfig.setQQZone("YOUR_QQ_APP_ID", "YOUR_QQ_APP_KEY");
-            PlatformConfig.setQQZone("YOUR_QQ_APP_ID","YOUR_QQ_APP_KEY");
+            // PlatformConfig.setYixin("yxc0614e80c9304c11b0391514d09f13bf");
+            PlatformConfig.setQQZone("YOUR_QQ_APP_ID", "YOUR_QQ_APP_KEY");
             //PlatformConfig.setTencentWB("YOUR_QQ_APP_ID", "YOUR_QQ_APP_KEY");
 //            PlatformConfig.setTwitter("3aIN7fuF685MuZ7jtXkQxalyi", "MK6FEYG63eWcpDFgRYw4w9puJhzDl0tyuqWjZ3M7XJuuG7mMbO");
             //PlatformConfig.setAlipay("2015111700822536");

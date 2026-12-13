@@ -44,7 +44,7 @@ public class ExternalFragment extends BaseFragment implements OnClickListener {
 	// 商户收款账号
 	//public static final String SELLER = "YOUR_ALIPAY_SELLER";
 	public static  String SELLER ;
-	// 商户私钥，pkcs8格式
+	// 商户私钥，pkcs8格式（切勿在客户端保留商户私钥，应由服务端加签）
 	//public static final String RSA_PRIVATE = "YOUR_ALIPAY_RSA_PRIVATE_KEY";
 	public static  String RSA_PRIVATE;
 	//公钥：YOUR_ALIPAY_RSA_PUBLIC_KEY

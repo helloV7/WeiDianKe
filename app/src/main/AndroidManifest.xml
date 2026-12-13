@@ -140,7 +140,7 @@
         android:icon="@drawable/ic_launcher"
         android:label="@string/app_name"
         android:theme="@style/AppTheme" >
-        <meta-data android:name="com.tencent.rdm.uuid" android:value="YOUR_TENCENT_RDM_UUID" />
+        <meta-data android:name="com.tencent.rdm.uuid" android:value="${TENCENT_RDM_UUID}" />
         <activity
             android:name="com.hzkj.wdk.act.MainActivity"
             android:label="@string/app_name"
@@ -231,7 +231,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <data android:scheme="tencentYOUR_QQ_APP_ID" />
+                <data android:scheme="${QQ_TENCENT_SCHEME}" />
             </intent-filter>
         </activity>
         <activity
@@ -247,7 +247,7 @@
         <!-- umengAppKey，replace to yours -->
         <meta-data
             android:name="UMENG_APPKEY"
-            android:value="YOUR_UMENG_APPKEY" >
+            android:value="${UMENG_APPKEY}" >
         </meta-data>
         <meta-data
             android:name="UMENG_CHANNEL"
@@ -365,11 +365,11 @@
         <!-- 【必须】 请修改为APP的AccessId，“21”开头的10位数字，中间没空格 -->
         <meta-data
             android:name="XG_V2_ACCESS_ID"
-            android:value="YOUR_XG_ACCESS_ID" />
+            android:value="${XG_V2_ACCESS_ID}" />
         <!-- 【必须】 请修改为APP的AccessKey，“A”开头的12位字符串，中间没空格 -->
         <meta-data
             android:name="XG_V2_ACCESS_KEY"
-            android:value="YOUR_XG_ACCESS_KEY" />
+            android:value="${XG_V2_ACCESS_KEY}" />
 
 
         <!--银联支付-->

@@ -1,13 +1,19 @@
 apply plugin: 'com.android.application'
 
+def localProps = new Properties()
+def localPropsFile = rootProject.file('local.properties')
+if (localPropsFile.exists()) {
+    localProps.load(new FileInputStream(localPropsFile))
+}
+
 android {
     sourceSets.main.jniLibs.srcDirs = ['libs']
     signingConfigs {
         config {
-            keyAlias 'YOUR_KEY_ALIAS'
-            keyPassword 'YOUR_KEY_PASSWORD'
-            storeFile file('heizikejiAS.keystore')
-            storePassword 'YOUR_STORE_PASSWORD'
+            keyAlias localProps.getProperty('RELEASE_KEY_ALIAS', System.getenv('RELEASE_KEY_ALIAS') ?: 'YOUR_KEY_ALIAS')
+            keyPassword localProps.getProperty('RELEASE_KEY_PASSWORD', System.getenv('RELEASE_KEY_PASSWORD') ?: 'YOUR_KEY_PASSWORD')
+            storeFile file(localProps.getProperty('RELEASE_STORE_FILE', 'heizikejiAS.keystore'))
+            storePassword localProps.getProperty('RELEASE_STORE_PASSWORD', System.getenv('RELEASE_STORE_PASSWORD') ?: 'YOUR_STORE_PASSWORD')
         }
     }
     compileSdkVersion 23
@@ -25,6 +31,13 @@ android {
         }
         multiDexEnabled true
         signingConfig signingConfigs.config
+        manifestPlaceholders = [
+                UMENG_APPKEY    : localProps.getProperty('UMENG_APPKEY', System.getenv('UMENG_APPKEY') ?: 'YOUR_UMENG_APPKEY'),
+                XG_V2_ACCESS_ID : localProps.getProperty('XG_V2_ACCESS_ID', System.getenv('XG_V2_ACCESS_ID') ?: 'YOUR_XG_ACCESS_ID'),
+                XG_V2_ACCESS_KEY: localProps.getProperty('XG_V2_ACCESS_KEY', System.getenv('XG_V2_ACCESS_KEY') ?: 'YOUR_XG_ACCESS_KEY'),
+                TENCENT_RDM_UUID: localProps.getProperty('TENCENT_RDM_UUID', System.getenv('TENCENT_RDM_UUID') ?: 'YOUR_TENCENT_RDM_UUID'),
+                QQ_TENCENT_SCHEME: localProps.getProperty('QQ_TENCENT_SCHEME', System.getenv('QQ_TENCENT_SCHEME') ?: 'tencentYOUR_QQ_APP_ID'),
+        ]
     }
     buildTypes {
         release {
